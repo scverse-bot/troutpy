@@ -139,6 +139,7 @@ def latent_factor(
     sdata[layer] = adata
     return sdata if copy else None
 
+
 def combine_loadings_arrays(gene_loadings_pos: np.ndarray, gene_loadings_neg: np.ndarray) -> np.ndarray:
     """Combines positive and negative gene loading arrays from DRVI analysis"""
     if gene_loadings_pos.shape != gene_loadings_neg.shape:
@@ -152,8 +153,7 @@ def combine_loadings_arrays(gene_loadings_pos: np.ndarray, gene_loadings_neg: np
     # Raise warning if conflicts found
     if np.any(conflict_mask):
         conflict_indices = np.argwhere(conflict_mask)
-        warnings.warn(f"Conflicts found at {len(conflict_indices)} locations. "
-        f"Example: {conflict_indices[:5].tolist()}",stacklevel=2)
+        warnings.warn(f"Conflicts found at {len(conflict_indices)} locations. Example: {conflict_indices[:5].tolist()}", stacklevel=2)
 
     # Initialize combined output
     combined = np.zeros_like(gene_loadings_pos)
@@ -161,7 +161,6 @@ def combine_loadings_arrays(gene_loadings_pos: np.ndarray, gene_loadings_neg: np
     combined[neg_nonzero] = -gene_loadings_neg[neg_nonzero]
 
     return combined
-
 
 
 def factors_to_cells(

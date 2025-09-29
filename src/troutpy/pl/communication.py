@@ -7,16 +7,7 @@ from mpl_chord_diagram import chord_diagram
 from spatialdata import SpatialData
 
 
-def celltype_communication(
-    sdata,
-    kind="heatmap",
-    celltype_key="cell type",
-    vmax=None,
-    vmin=None,
-    cmap="BuPu",
-    dendrogram_ratio=0.1,
-    **kwargs
-):
+def celltype_communication(sdata, kind="heatmap", celltype_key="cell type", vmax=None, vmin=None, cmap="BuPu", dendrogram_ratio=0.1, **kwargs):
     """Plot cell type-cell type interaction strength as a heatmap or chord diagram."""
     interaction_strength = sdata["source_score"].uns["interaction_strength"]
     source_table = sdata["source_score"]
@@ -28,10 +19,7 @@ def celltype_communication(
 
     # Assign colors to cell types
     try:
-        cols = dict(zip(
-            np.unique(sdata["table"].obs[celltype_key]),
-            sdata["table"].uns[celltype_key + "_colors"], strict=False
-        ))
+        cols = dict(zip(np.unique(sdata["table"].obs[celltype_key]), sdata["table"].uns[celltype_key + "_colors"], strict=False))
         colors = [cols[c] for c in source_table.var.index]
     except KeyError:
         colpalette = plt.get_cmap("tab20")
@@ -48,20 +36,13 @@ def celltype_communication(
             col_colors=colors,
             dendrogram_ratio=dendrogram_ratio,
             cbar_pos=(0.02, 0.8, 0.02, 0.15),  # Adjust colorbar position: (x, y, width, height)
-            **kwargs
+            **kwargs,
         )
         g.fig.suptitle("Interaction Strength", y=1.05)
         g.ax_heatmap.grid(False)  # remove grid from heatmap
 
     elif kind == "chord":
-        chord_diagram(
-            celltype_ints,
-            source_table.var.index,
-            directed=True,
-            fontsize=6,
-            colors=colors,
-            **kwargs
-        )
+        chord_diagram(celltype_ints, source_table.var.index, directed=True, fontsize=6, colors=colors, **kwargs)
         plt.title("Interaction Strength", fontweight="bold")
         plt.grid(False)
 

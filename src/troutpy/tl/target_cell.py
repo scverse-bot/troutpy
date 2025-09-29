@@ -175,7 +175,7 @@ def compute_target_score(
 
     # Extract data
     transcripts = sdata.points[layer].compute()
-    #cells = sdata["table"].to_df()
+    # cells = sdata["table"].to_df()
     coord_cells = sdata["table"].obsm["spatial"]
     cell_types = sdata["table"].obs[celltype_key]
     all_cell_types = cell_types.unique()
@@ -185,9 +185,7 @@ def compute_target_score(
     transcript_coords = extracellular_transcripts[[xcoord, ycoord]].to_numpy()
 
     # Output score table
-    target_scores_table = pd.DataFrame(
-        0, index=extracellular_transcripts.index, columns=all_cell_types, dtype=float
-    )
+    target_scores_table = pd.DataFrame(0, index=extracellular_transcripts.index, columns=all_cell_types, dtype=float)
 
     # KDTree on cell centroids
     kdtree = KDTree(coord_cells)

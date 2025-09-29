@@ -208,7 +208,7 @@ def quantify_overexpression(
     try:
         sdata["xrna_metadata"]
     except KeyError:
-        create_urna_metadata(sdata, layer=layer,gene_key=gene_key)
+        create_urna_metadata(sdata, layer=layer, gene_key=gene_key)
 
     # select columns that will be overwritten
     existing_cols = sdata["xrna_metadata"].var.columns
@@ -221,7 +221,7 @@ def quantify_overexpression(
     return sdata if copy else None
 
 
-def extracellular_enrichment(sdata: SpatialData, gene_key: str = "gene", copy: bool = False,layer:str='transcripts'):
+def extracellular_enrichment(sdata: SpatialData, gene_key: str = "gene", copy: bool = False, layer: str = "transcripts"):
     """
     Computes the proportion of transcripts classified as extracellular or intracellular for each gene and calculates additional metrics, including log fold change of extracellular to intracellular proportions. The results are integrated into the `sdata` object under the 'xrna_metadata' layer.
 
@@ -259,7 +259,7 @@ def extracellular_enrichment(sdata: SpatialData, gene_key: str = "gene", copy: b
     try:
         sdata["xrna_metadata"]
     except KeyError:
-         create_urna_metadata(sdata, layer=layer,gene_key=gene_key)
+        create_urna_metadata(sdata, layer=layer, gene_key=gene_key)
 
     # select columns that will be overwritten
     existing_cols = sdata["xrna_metadata"].var.columns
@@ -451,7 +451,7 @@ def in_out_correlation(
     try:
         sdata["xrna_metadata"]
     except KeyError:
-        create_urna_metadata(sdata,gene_key=gene_key)
+        create_urna_metadata(sdata, gene_key=gene_key)
     sdata["xrna_metadata"].var["in_out_spearmanR"] = sdata["xrna_metadata"].var.index.map(gene2spearman)
     sdata["xrna_metadata"].var["in_out_pvalue"] = sdata["xrna_metadata"].var.index.map(gene2pval)
 
